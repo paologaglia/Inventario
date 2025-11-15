@@ -44,7 +44,7 @@
       </div>
 
       <button type="submit" class="bg-blue-600 text-white p-2 rounded hover:bg-blue-700 md:col-span-2">
-        Salva Moneta
+        Salva Articolo
       </button>
     </form>
   </div>
@@ -200,7 +200,7 @@ alert("✅ Moneta aggiunta con successo!");
         alert("❌ Errore durante il salvataggio: " + err.message);
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = "Salva Moneta";
+        submitBtn.textContent = "Salva Articolo";
       }
     });
 
@@ -280,6 +280,9 @@ filterCategory.addEventListener('change', () => renderCoins(coinsCache));
     (!keepValue || c._categoryLc === keepValue) &&
     c._nameLc.includes(searchTerm)
   );
+	   filtered.sort((a, b) => a._nameLc.localeCompare(b._nameLc));
+
+	   
 
   // totale (valore × quantità)
   const total = filtered.reduce((sum, c) => sum + ((parseFloat(c.value) || 0) * (parseInt(c.quantity) || 1)), 0);
